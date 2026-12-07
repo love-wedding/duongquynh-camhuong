@@ -129,6 +129,11 @@
             <div class="card-section-subtitle wow animate__animated animate__fadeInUpSlow animate__slower">Tham dự lễ
                 cưới
                 của Dương Quynh và Cẩm Hường</div>
+            <div class="guest-invitation" aria-live="polite">
+                <div class="guest-invitation-label">Trân trọng kính mời</div>
+                <div class="guest-invitation-name" id="guest-invitation-name">Quý Khách</div>
+                <div class="guest-invitation-dots" aria-hidden="true">....................................</div>
+            </div>
             <div class="slide-center-images">
                 <div class="img">
                     <div class="img-inner wow animate__animated animate__fadeInLeftSlow animate__slower">
@@ -511,7 +516,7 @@
         </div>
     </div>
 
-    <audio id="bgAudio" src="https://cocohappii.com/assets/music/mot_doi.mp3" loop hidden></audio>
+    <audio id="bgAudio" src="../music.mp3" loop hidden></audio>
     <button id="audioToggleBtn"></button>
     <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
@@ -555,6 +560,10 @@
         .gift-qr-card p { margin: .15rem 0; font-size: .8rem; overflow-wrap: anywhere; }
         .gift-qr-card .gift-qr-name { font-weight: 700; font-size: .78rem; }
         .gift-qr-card .gift-qr-account { font-weight: 600; letter-spacing: .03em; }
+        .guest-invitation { max-width: 460px; margin: 1.25rem auto; padding: 1rem; text-align: center; }
+        .guest-invitation-label { margin-bottom: .35rem; font-weight: 600; }
+        .guest-invitation-name { color: #8c5d4a; font-family: Georgia, serif; font-size: 1.35rem; font-style: italic; line-height: 1.1; }
+        .guest-invitation-dots { margin-top: -.55rem; color: #8c5d4a; letter-spacing: .12em; line-height: 1; }
         @media (max-width: 380px) {
             .gift-qr-list { gap: .45rem; }
             .gift-qr-card { padding: .7rem .4rem; }
@@ -661,6 +670,12 @@
 
 
 <script>
+const guestInvitationName = document.getElementById("guest-invitation-name");
+const guestName = new URLSearchParams(window.location.search).get("guest");
+if (guestName && guestName.trim()) {
+  guestInvitationName.textContent = guestName.trim();
+}
+
 function changeMultipleBlock(data) {
   const textStyleKeys = [
     "color", "fontSize", "fontWeight", "fontFamily",
